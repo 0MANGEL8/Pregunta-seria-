@@ -1,0 +1,143 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>💖Una pequeña pregunta💖</title>
+
+<style>
+body {
+  margin: 0;
+  overflow: hidden;
+  background: linear-gradient(180deg, #ff69b4, #ff69b4, #8b004f);
+  font-family: 'Segoe UI', sans-serif;
+  color: white;
+  text-align: center;
+}
+
+/* CONTENEDOR */
+.container {
+  position: relative;
+  z-index: 10;
+  padding: 20px;
+  margin-top: 15vh;
+}
+
+h1 {
+  font-size: 2.2em;
+  animation: latido 1.5s infinite;
+  text-shadow: 0 0 15px #fff;
+}
+
+p {
+  font-size: 1.2em;
+  margin-top: 15px;
+  line-height: 1.5;
+  animation: aparecer 2.5s ease-in-out;
+}
+
+/* BOTÓN */
+button {
+  margin-top: 30px;
+  padding: 15px 30px;
+  font-size: 1.2em;
+  border: none;
+  border-radius: 40px;
+  background: linear-gradient(45deg, #ff69b4, #ff1493);
+  color: white;
+  box-shadow: 0 0 25px rgba(255,255,255,0.7);
+}
+
+/* FLORES */
+.flor {
+  position: fixed;
+  top: -50px;
+  font-size: 26px;
+  animation: caer linear infinite;
+}
+
+/* ANIMACIONES */
+@keyframes caer {
+  0% { transform: translateY(-50px) rotate(0deg); opacity: 1; }
+  100% { transform: translateY(110vh) rotate(360deg); opacity: 0; }
+}
+
+@keyframes latido {
+  0%,100% { transform: scale(1); }
+  50% { transform: scale(1.1); }
+}
+
+@keyframes aparecer {
+  from { opacity: 0; transform: translateY(15px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+</style>
+</head>
+
+<body onclick="iniciarMusica()">
+
+<!-- 🎶 MÚSICA AL ABRIR -->
+<audio id="musicaInicio" loop>
+  <source src="AUDIOS\WhatsApp Audio 2026-02-10 at 07.47.07 (online-audio-converter.com).mp3" type="audio/mpeg">
+</audio>
+
+<!-- 🎵 MÚSICA AL DECIR SÍ -->
+<audio id="musicaSi">
+  <source src="AUDIOS\WhatsApp Audio 2026-02-10 at 08.10.52 (online-audio-converter.com).mp3" type="audio/mpeg">
+</audio>
+
+<div class="container">
+  <h1>🌹𝑷𝑨𝑹𝑨 𝑻𝑰🌹</h1>
+
+  <p>
+    💕𝐃𝐞𝐬𝐝𝐞 𝐪𝐮𝐞 𝐭𝐞 𝐯𝐢 𝐦𝐞 𝐬𝐨𝐫𝐩𝐫𝐞𝐧𝐝𝐢💕,<br>
+    𝐜𝐨𝐧 𝐭𝐮 𝐡𝐞𝐫𝐦𝐨𝐬𝐚 𝐬𝐨𝐧𝐫𝐢𝐬𝐚 𝐲 𝐞𝐬𝐨𝐬 𝐡𝐞𝐫𝐦𝐨𝐬𝐨𝐬 𝐨𝐣𝐨𝐬 👀<br>
+    𝐪𝐮𝐞 𝐢𝐥𝐮𝐦𝐢𝐧𝐚𝐧 𝐭𝐨𝐝𝐨 𝐚 𝐬𝐮 𝐩𝐚𝐬𝐨 💫<br>
+    𝐝𝐞𝐬𝐝𝐞 𝐞𝐧𝐭𝐨𝐧𝐜𝐞𝐬, 𝐦𝐢 𝐜𝐨𝐫𝐚𝐳ó𝐧 𝐧𝐨 𝐝𝐞𝐣𝐚 𝐝𝐞 𝐩𝐫𝐞𝐠𝐮𝐧𝐭𝐚𝐫 𝐩𝐨𝐫 𝐭𝐢 💖
+    </p>
+
+  <p style="font-size:1.5em; margin-top:20px;">
+    💖¿𝐐𝐮𝐢𝐞𝐫𝐞𝐬 𝐬𝐚𝐥𝐢𝐫 𝐞𝐥 𝟏𝟒?💖
+  </p>
+
+  <button onclick="decirSi(event)">
+    💕Sí💕
+  </button>
+</div>
+
+<script>
+let musicaIniciada = false;
+
+function iniciarMusica() {
+  if (!musicaIniciada) {
+    document.getElementById("musicaInicio").play();
+    musicaIniciada = true;
+  }
+}
+
+function decirSi(e) {
+  e.stopPropagation();
+  document.getElementById("musicaInicio").pause();
+  document.getElementById("musicaSi").play();
+  alert("Prometo sacarte unas risas y si se puede robarte el coraazon💕");
+}
+
+/* FLORES */
+const flores = ["🌸","🌹","🌺","💐","🌷","❤️","💮","🪻","🌻"];
+
+function crearFlor() {
+  const flor = document.createElement("div");
+  flor.className = "flor";
+  flor.innerText = flores[Math.floor(Math.random()*flores.length)];
+  flor.style.left = Math.random() * 100 + "vw";
+  flor.style.animationDuration = (6 + Math.random()*5) + "s";
+  document.body.appendChild(flor);
+
+  setTimeout(() => flor.remove(), 11000);
+}
+
+setInterval(crearFlor, 500);
+</script>
+
+</body>
+</html>
